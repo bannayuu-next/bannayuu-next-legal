@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>นโยบายความเป็นส่วนตัว — Bannayuu นิติ</title>
+  <!-- ร่าง: กรอกทุกช่อง <mark> ให้ครบก่อนเผยแพร่ -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Inter:wght@400;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #8F4E2A;
+      --navy-dark: #6B3720;
+      --navy-light: #A35A2E;
+      --accent: #A35A2E;
+      --accent-soft: #FBF1E8;
+      --text: #1a2533;
+      --text-muted: #5a6a7a;
+      --border: #E6D9CE;
+      --bg: #F7F3EF;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .logo-icon svg { width: 22px; height: 22px; fill: white; }
+
+    .logo-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: white;
+    }
+
+    header h1 {
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header .subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .effective-badge {
+      display: inline-block;
+      margin-top: 16px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #ffffff;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--navy-dark);
+      padding: 0 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    nav a {
+      display: inline-block;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      padding: 12px 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: #ffffff; }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ── Section ── */
+    .section {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 32px 28px;
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .section-icon svg { width: 20px; height: 20px; }
+
+    .section-title-wrap {}
+
+    .section-en {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .section-th {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .section p {
+      color: var(--text);
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    /* ── Data table ── */
+    .data-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .data-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .data-dot {
+      width: 28px; height: 28px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      margin-top: 2px;
+    }
+
+    .data-content strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .data-content span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── Purpose list ── */
+    .purpose-list { list-style: none; display: grid; gap: 10px; }
+
+    .purpose-list li {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .purpose-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Rights list ── */
+    .rights-list { list-style: none; display: grid; gap: 8px; }
+
+    .rights-list li {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 15px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .rights-list li .icon { font-size: 16px; }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+
+    .highlight-box p { margin: 0; font-size: 15px; }
+
+    /* ── Contact card ── */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--navy);
+      border-radius: 10px;
+      color: white;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .contact-card:hover { background: var(--navy-light); }
+
+    .contact-card .c-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .contact-card .c-icon svg { width: 22px; height: 22px; fill: white; }
+
+    .contact-card .c-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-card .c-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer strong { color: var(--navy); }
+
+    @media (max-width: 480px) {
+      .section { padding: 24px 18px; }
+      .section-header { gap: 10px; }
+    }
+  
+    .section h3 { font-size: 15px; color: var(--navy); margin: 20px 0 10px; }
+    .section-header + h3 { margin-top: 0; }
+    /* ช่องที่ต้องกรอกก่อนเผยแพร่ */
+    mark { background: #FFE066; color: #1a2533; padding: 0 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9.5L12 3l9 6.5V21H15v-5h-6v5H3V9.5z"/>
+      </svg>
+    </div>
+    <span class="logo-name">BANNAYUU นิติ</span>
+  </div>
+  <h1>นโยบายความเป็นส่วนตัว</h1>
+  <p class="subtitle">Privacy Policy</p>
+  <span class="effective-badge">มีผลบังคับใช้ตั้งแต่ <mark>[วันที่เผยแพร่]</mark></span>
+</header>
+
+<nav>
+  <a href="#intro">คำนำ</a>
+  <a href="#data">ข้อมูลที่เก็บ</a>
+  <a href="#purpose">วัตถุประสงค์</a>
+  <a href="#sharing">การเปิดเผยข้อมูล</a>
+  <a href="#security">ความปลอดภัย</a>
+  <a href="#rights">สิทธิ์ของคุณ</a>
+  <a href="#delete">การลบข้อมูล</a>
+  <a href="#contact">ติดต่อเรา</a>
+</nav>
+
+<main>
+
+  <section class="section" id="intro">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Introduction</div>
+        <div class="section-th">คำนำ</div>
+      </div>
+    </div>
+    <p>Bannayuu นิติ ("แอป") คือแอปพลิเคชันมือถือสำหรับเจ้าหน้าที่นิติบุคคล ช่าง และเจ้าหน้าที่รักษาความปลอดภัยของโครงการที่อยู่อาศัย ใช้จัดการพัสดุ งานแจ้งซ่อม การลาดตระเวน การจดมิเตอร์ และงานที่ได้รับมอบหมาย</p>
+    <p>แอปนี้ให้บริการโดย <strong>Creative Innovation Technology Co., Ltd.</strong> ("เรา") นโยบายนี้ใช้กับแอป Bannayuu นิติ เท่านั้น แอปสำหรับลูกบ้านมีนโยบายของตัวเอง</p>
+  </section>
+
+  <section class="section" id="data">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Data We Collect</div>
+        <div class="section-th">ข้อมูลที่เราเก็บรวบรวม</div>
+      </div>
+    </div>
+    <h3>ข้อมูลของเจ้าหน้าที่ผู้ใช้แอป</h3>
+    <div class="data-grid">
+      <div class="data-item">
+        <div class="data-dot">1</div>
+        <div class="data-content"><strong>รหัสโครงการและชื่อผู้ใช้</strong><span>ใช้เข้าสู่ระบบ บัญชีออกให้โดยโครงการ แอปไม่เก็บรหัสผ่านไว้ในเครื่อง</span></div>
+      </div>
+      <div class="data-item">
+        <div class="data-dot">2</div>
+        <div class="data-content"><strong>บันทึกการทำงาน</strong><span>เช่น ผลซ่อม หมายเหตุ เลขมิเตอร์ เหตุที่แจ้ง และเวลาที่เริ่ม สแกนจุดตรวจ และจบรอบเดินตรวจ</span></div>
+      </div>
+      <div class="data-item">
+        <div class="data-dot">3</div>
+        <div class="data-content"><strong>คำที่ใช้ค้นหา</strong><span>ส่งไปยังระบบเพื่อหาบ้านหรืองานที่ต้องการ</span></div>
+      </div>
+      <div class="data-item">
+        <div class="data-dot">4</div>
+        <div class="data-content"><strong>รหัสอุปกรณ์สำหรับแจ้งเตือน (FCM Token)</strong><span>สร้างโดยอัตโนมัติ ใช้ส่งแจ้งเตือนงาน แอปจะลบเมื่อออกจากระบบ หรือลองใหม่ภายหลังหากไม่มีอินเทอร์เน็ต</span></div>
+      </div>
+    </div>
+    <h3>ข้อมูลของลูกบ้านและผู้เกี่ยวข้อง ที่เจ้าหน้าที่บันทึกหรือดูผ่านแอป</h3>
+    <div class="data-grid">
+      <div class="data-item">
+        <div class="data-dot">5</div>
+        <div class="data-content"><strong>ชื่อผู้รับและบ้านเลขที่</strong><span>ใช้ลงทะเบียนและส่งมอบพัสดุ</span></div>
+      </div>
+      <div class="data-item">
+        <div class="data-dot">6</div>
+        <div class="data-content"><strong>รูปถ่าย</strong><span>รูปพัสดุ งานซ่อม และเหตุที่แจ้ง ซึ่งอาจเห็นชื่อ ที่อยู่บนกล่อง หรือบริเวณภายในบ้าน</span></div>
+      </div>
+      <div class="data-item">
+        <div class="data-dot">7</div>
+        <div class="data-content"><strong>ข้อมูลที่แอปแสดงให้เจ้าหน้าที่เห็น</strong><span>เช่น ชื่อและเบอร์โทรของผู้แจ้งซ่อม เพื่อใช้ติดต่อเรื่องงานนั้น</span></div>
+      </div>
+    </div>
+    <h3>ข้อมูลที่บริการของ Google เก็บอัตโนมัติ</h3>
+    <div class="data-grid">
+      <div class="data-item">
+        <div class="data-dot">8</div>
+        <div class="data-content"><strong>ข้อมูลอุปกรณ์และการทำงานของแอป</strong><span>Firebase และ ML Kit (ใช้อ่าน QR) เก็บข้อมูล เช่น รุ่นเครื่อง ระบบปฏิบัติการ เวอร์ชันแอป รหัสการติดตั้ง ประสิทธิภาพ และรหัสข้อผิดพลาด</span></div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <p>แอปใช้กล้องเพื่อสแกน QR และถ่ายรูปเมื่อคุณสั่งเท่านั้น ตอนสแกน QR แอปส่งเฉพาะรหัสที่อ่านได้ ไม่ส่งภาพจากกล้องมาที่ระบบของเรา แอปไม่ขอตำแหน่ง รายชื่อติดต่อ หรือไมโครโฟน</p>
+    </div>
+  </section>
+
+  <section class="section" id="purpose">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Purpose of Use</div>
+        <div class="section-th">วัตถุประสงค์การใช้ข้อมูล</div>
+      </div>
+    </div>
+    <ul class="purpose-list">
+      <li>ยืนยันตัวตนและให้เห็นเฉพาะงานตามหน้าที่ของเจ้าหน้าที่</li>
+      <li>รับ จัดเก็บ และส่งมอบพัสดุให้ถูกบ้านและถูกคน</li>
+      <li>ประเมิน ซ่อม และตรวจรับงานแจ้งซ่อม</li>
+      <li>ตรวจสอบการเดินตรวจและติดตามเหตุในโครงการ</li>
+      <li>บันทึกเลขมิเตอร์น้ำและไฟของแต่ละบ้าน</li>
+      <li>แจ้งเตือนงานที่ได้รับมอบหมาย</li>
+    </ul>
+
+  </section>
+
+  <section class="section" id="sharing">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Data Sharing</div>
+        <div class="section-th">การเปิดเผยข้อมูล</div>
+      </div>
+    </div>
+    <p>เราไม่ขายข้อมูลส่วนบุคคล และไม่แชร์ข้อมูลเพื่อการตลาดหรือโฆษณา ผู้ที่เข้าถึงข้อมูลได้มีดังนี้</p>
+    <ul class="purpose-list">
+      <li>เจ้าหน้าที่และผู้ดูแลของโครงการที่ได้รับสิทธิ์</li>
+      <li>ลูกบ้านที่เกี่ยวข้อง เฉพาะข้อมูลของพัสดุหรืองานซ่อมของตนเอง</li>
+      <li><span><strong>Google</strong> ผ่านบริการ Firebase (ส่งแจ้งเตือน) และ ML Kit (อ่าน QR)</span></li>
+      <li><span>ผู้ให้บริการเซิร์ฟเวอร์และที่เก็บรูปของระบบ: <mark>[ชื่อผู้ให้บริการ และประเทศที่เก็บข้อมูล]</mark></span></li>
+      <li>หน่วยงานรัฐ เมื่อกฎหมายกำหนด</li>
+    </ul>
+
+  </section>
+
+  <section class="section" id="security">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Security and Retention</div>
+        <div class="section-th">การรักษาความปลอดภัยและระยะเวลาเก็บ</div>
+      </div>
+    </div>
+    <ul class="purpose-list">
+      <li>ข้อมูลเข้ารหัสระหว่างส่งด้วย HTTPS</li>
+      <li>ข้อมูลการเข้าสู่ระบบในเครื่องเก็บแบบเข้ารหัส</li>
+    </ul>
+    <h3>ระยะเวลาเก็บข้อมูล</h3>
+    <p>เราเก็บข้อมูลพัสดุ งานแจ้งซ่อม เหตุที่แจ้ง การเดินตรวจ เลขมิเตอร์ รูปถ่าย และบัญชีเจ้าหน้าที่ไว้เท่าที่จำเป็นต่อการให้บริการแก่โครงการ โดยพิจารณาจาก:</p>
+    <ul class="purpose-list">
+      <li>โครงการยังใช้บริการอยู่หรือไม่</li>
+      <li>ยังต้องใช้ข้อมูลเพื่อติดตามงาน ตรวจสอบย้อนหลัง หรือแก้ข้อโต้แย้งหรือไม่</li>
+      <li>กฎหมายกำหนดให้เก็บไว้หรือไม่</li>
+    </ul>
+    <p style="margin-top: 12px;">คุณขอให้ลบข้อมูลก่อนได้ตามหัวข้อ "การลบบัญชีและข้อมูล"</p>
+  </section>
+
+  <section class="section" id="rights">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Your Rights</div>
+        <div class="section-th">สิทธิ์ของคุณ</div>
+      </div>
+    </div>
+    <p>ทั้งเจ้าหน้าที่และลูกบ้านที่มีข้อมูลอยู่ในระบบใช้สิทธิ์เหล่านี้ได้</p>
+    <ul class="rights-list">
+      <li><span class="icon">👁</span> ขอดูข้อมูลส่วนบุคคลของคุณที่เราเก็บไว้</li>
+      <li><span class="icon">✏️</span> ขอแก้ไขข้อมูลที่ไม่ถูกต้อง</li>
+      <li><span class="icon">🚫</span> ขอให้หยุดใช้ข้อมูลของคุณในบางกรณี</li>
+      <li><span class="icon">🗑</span> ขอลบข้อมูลและบัญชีของคุณออกจากระบบ</li>
+    </ul>
+  </section>
+
+  <section class="section" id="delete">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
+          <path d="M9 6V4h6v2"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Data Deletion</div>
+        <div class="section-th">การลบบัญชีและข้อมูล</div>
+      </div>
+    </div>
+    <p>ส่งคำขอทางอีเมลด้านล่าง พร้อมระบุ:</p>
+    <ul class="purpose-list">
+      <li>ชื่อ-นามสกุล และชื่อโครงการ</li>
+      <li>ชื่อผู้ใช้ (สำหรับเจ้าหน้าที่) หรือบ้านเลขที่ (สำหรับลูกบ้าน)</li>
+      <li>ข้อมูลที่ต้องการให้ลบ</li>
+    </ul>
+    <div class="highlight-box">
+      <p>เราจะดำเนินการภายใน <strong>30 วันทำการ</strong> <mark>[ยืนยันว่าใช้กำหนดเดียวกับแอปลูกบ้าน]</mark> หลังได้รับคำขอ และแจ้งผลทางอีเมล ข้อมูลบางส่วนอาจต้องเก็บไว้ตามกฎหมายหรือตามหน้าที่ของนิติบุคคล</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8F4E2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="section-en">Contact Us</div>
+        <div class="section-th">ติดต่อเรา</div>
+      </div>
+    </div>
+    <p style="margin-bottom: 16px;">หากมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัวนี้ หรือต้องการใช้สิทธิ์ของคุณ สามารถติดต่อเราได้ที่</p>
+    <a class="contact-card" href="mailto:bannayuu.next@gmail.com">
+      <div class="c-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="c-label">EMAIL</div>
+        <div class="c-value">bannayuu.next@gmail.com</div>
+      </div>
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 <strong>Creative Innovation Technology Co., Ltd.</strong> · นโยบายนี้มีผลบังคับใช้ตั้งแต่ <mark>[วันที่เผยแพร่]</mark></p>
+  <p style="margin-top: 6px; font-size: 12px;">หากแก้ไขนโยบายในสาระสำคัญ เราจะประกาศบนหน้านี้และปรับวันที่มีผลบังคับใช้</p>
+</footer>
+
+</body>
+</html>
